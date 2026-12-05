@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BALENO | NEXA Engineering &amp; Interactive 3D Showroom</title>
+  <meta name="description" content="Interactive dark-mode Baleno hatchback engineering experience featuring mouse-scroll exploded 3D assembly, trim lineup, component telemetry, showroom gallery, and Build &amp; Price configurator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed Top Navigation matching the 3D UI aesthetic -->
+  <header class="top-nav" id="topNav">
+    <div class="nav-inner">
+      <a href="#explore" class="brand-mark" aria-label="Baleno NEXA Home">
+        <svg class="suzuki-s" viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true">
+          <path d="M18 3L29 10.5L22.5 14.5L15 9.8L9.5 13.4L26.5 22.8L18 33L7 25.5L13.5 21.5L21 26.2L26.5 22.6L9.5 13.2L18 3Z" fill="currentColor"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">BALENO</span>
+          <span class="brand-sub">NEXA ENGINEERING</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#explore" class="nav-link active" data-nav="explore">EXPLORE</a>
+        <a href="#specifications" class="nav-link" data-nav="specifications">SPECIFICATIONS</a>
+        <a href="#viewer-3d" class="nav-link" data-nav="viewer-3d">3D VIEWER</a>
+        <a href="#build-price" class="nav-link" data-nav="build-price">BUILD &amp; PRICE</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-cta" id="quickJumpViewer">
+          <span class="pulse-dot"></span>
+          <span>EXPLODE 3D</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+      <a href="#explore" class="mobile-nav-link" data-nav="explore">EXPLORE</a>
+      <a href="#products" class="mobile-nav-link" data-nav="products">MODELS &amp; TRIMS</a>
+      <a href="#specifications" class="mobile-nav-link" data-nav="specifications">SPECIFICATIONS</a>
+      <a href="#viewer-3d" class="mobile-nav-link" data-nav="viewer-3d">3D VIEWER</a>
+      <a href="#gallery" class="mobile-nav-link" data-nav="gallery">SHOWROOM GALLERY</a>
+      <a href="#build-price" class="mobile-nav-link" data-nav="build-price">BUILD &amp; PRICE</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         SECTION 1: MOUSE-SCROLL CONTROLLED 240-FRAME EXPLODED HERO
+         ========================================================= -->
+    <section class="scroll-hero-track" id="explore" aria-label="Interactive Baleno 3D Scroll Animation">
+      <div class="scroll-hero-sticky" id="viewer-3d">
+        <!-- High-DPI Canvas for 240-Frame Sequence -->
+        <div class="canvas-stage" id="canvasStage">
+          <canvas id="balenoCanvas" aria-label="Baleno exploding parts 3D scroll animation"></canvas>
+
+          <!-- Subtle radial spotlight mask used when Isolate Spare Parts is active -->
+          <div class="isolation-spotlight" id="isolationSpotlight" aria-hidden="true"></div>
+
+          <!-- Top-left Showroom Hero Intro Overlay (visible frames 1-75) -->
+          <div class="hero-intro-overlay" id="heroIntroOverlay">
+            <div class="hero-eyebrow">CRAFTED FOR FUTURISTIC ENGINEERING</div>
+            <h1 class="hero-headline">SUZUKI <span>BALENO</span></h1>
+            <p class="hero-lead">
+              Scroll to disassemble 240 frames of precision NEXA engineering — from the studio showroom floor to the 1.2L K-Series DualJet &amp; HEARTECT architecture.
+            </p>
+            <div class="hero-metrics">
+              <div class="hero-metric">
+                <span class="metric-val">1.2L</span>
+                <span class="metric-lbl">DUALJET K-SERIES</span>
+              </div>
+              <div class="hero-metric">
+                <span class="metric-val">22.94</span>
+                <span class="metric-lbl">KM/L EFFICIENCY</span>
+              </div>
+              <div class="hero-metric">
+                <span class="metric-val">360°</span>
+                <span class="metric-lbl">VIEW &amp; HUD</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Component Hotspots & Aligned Hitboxes (active on frames 135-240) -->
+          <div class="viewer-interactive-layer" id="viewerInteractiveLayer" aria-hidden="true">
+            <!-- Clickable Hotspots mapped directly onto the exploded car components -->
+            <button type="button" class="car-hotspot" data-part="engine" style="left: 34%; top: 53%;" aria-label="Inspect 1.2L DualJet Engine">
+              <span class="hotspot-ring"></span>
+              <span class="hotspot-core"></span>
+              <span class="hotspot-tag">1.2L DUALJET</span>
+            </button>
+
+            <button type="button" class="car-hotspot" data-part="grille" style="left: 29%; top: 70%;" aria-label="Inspect Aerodynamic Front Grille">
+              <span class="hotspot-ring"></span>
+              <span class="hotspot-core"></span>
+              <span class="hotspot-tag">FRONT GRILLE</span>
+            </button>
+
+            <button type="button" class="car-hotspot" data-part="wheels" style="left: 59%; top: 73%;" aria-label="Inspect 16-inch Alloy Wheels">
+              <span class="hotspot-ring"></span>
+              <span class="hotspot-core"></span>
+              <span class="hotspot-tag">16" ALLOYS</span>
+            </button>
+
+            <button type="button" class="car-hotspot" data-part="chassis" style="left: 69%; top: 53%;" aria-label="Inspect Chassis and Body Panels">
+              <span class="hotspot-ring"></span>
+              <span class="hotspot-core"></span>
+              <span class="hotspot-tag">HEARTECT BODY</span>
+            </button>
+
+            <button type="button" class="car-hotspot" data-part="infotainment" style="left: 56%; top: 38%;" aria-label="Inspect SmartPlay Infotainment">
+              <span class="hotspot-ring"></span>
+              <span class="hotspot-core"></span>
+              <span class="hotspot-tag">SMARTPLAY PRO+</span>
+            </button>
+
+            <!-- Aligned transparent interactive hitboxes matching the left component cards in frames 150-240 -->
+            <button type="button" class="frame-hitbox hitbox-left-1" data-part="engine" title="Inspect Engine &amp; Drivetrain (1.2L DualJet)"></button>
+            <button type="button" class="frame-hitbox hitbox-left-2" data-part="wheels" title="Inspect Alloy Wheels &amp; Brakes (16&quot;)"></button>
+            <button type="button" class="frame-hitbox hitbox-left-3" data-part="chassis" title="Inspect Chassis &amp; Body Panels"></button>
+            <button type="button" class="frame-hitbox hitbox-left-4" data-part="infotainment" title="Inspect SmartPlay Infotainment"></button>
+
+            <!-- Aligned transparent interactive hitboxes matching the right callout cards in frames 150-240 -->
+            <button type="button" class="frame-hitbox hitbox-right-1" data-part="engine" title="Powerful K-Series Engine"></button>
+            <button type="button" class="frame-hitbox hitbox-right-2" data-part="wheels" title="Premium 16&quot; Alloy Wheels"></button>
+            <button type="button" class="frame-hitbox hitbox-right-3" data-part="grille" title="Aerodynamic Front Grille"></button>
+            <button type="button" class="frame-hitbox hitbox-right-4" data-part="chassis" title="Reinforced HEARTECT Platform"></button>
+
+            <!-- Aligned hitbox over bottom-right ISOLATE SPARE PARTS button in frames 150-240 -->
+            <button type="button" class="frame-hitbox hitbox-isolate" id="canvasIsolateHitbox" title="Toggle Isolate Spare Parts"></button>
+          </div>
+
+          <!-- Active Component Inspector Glass Drawer (opens when any hotspot or card is clicked) -->
+          <aside class="part-inspector-drawer" id="partInspectorDrawer" aria-live="polite">
+            <div class="drawer-header">
+              <div>
+                <span class="drawer-code" id="drawerCode">OEM // K12N-DUALJET</span>
+                <h3 class="drawer-title" id="drawerTitle">ENGINE &amp; DRIVETRAIN</h3>
+              </div>
+              <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close Component Inspector">✕</button>
+            </div>
+            <p class="drawer-desc" id="drawerDesc"></p>
+            <div class="drawer-specs" id="drawerSpecs"></div>
+            <div class="drawer-actions">
+              <button type="button" class="btn-cyan-sm" id="drawerIsolateBtn">ISOLATE THIS PART</button>
+              <a href="#specifications" class="btn-ghost-sm">FULL SPECS</a>
+            </div>
+          </aside>
+
+          <!-- Spare Parts Isolation Bar (visible when ISOLATE SPARE PARTS toggle is active) -->
+          <div class="spare-parts-bar" id="sparePartsBar">
+            <div class="spare-bar-label">
+              <span class="status-dot"></span>
+              <span>SPARE PARTS ISOLATED</span>
+            </div>
+            <div class="spare-pills" id="sparePills">
+              <button type="button" class="spare-pill active" data-part="engine">1.2L DualJet Engine</button>
+              <button type="button" class="spare-pill" data-part="wheels">16" Alloy Wheels</button>
+              <button type="button" class="spare-pill" data-part="grille">Front Grille</button>
+              <button type="button" class="spare-pill" data-part="chassis">HEARTECT Panels</button>
+              <button type="button" class="spare-pill" data-part="infotainment">SmartPlay Pro+</button>
+            </div>
+          </div>
+
+          <!-- Preloader Corner Pill -->
+          <div class="loader-pill" id="loaderPill">
+            <span class="loader-spinner"></span>
+            <span id="loaderText">BUFFERING 3D FRAMES 0%</span>
+          </div>
+        </div>
+
+        <!-- Sticky Bottom Telemetry & Scroll Control Bar -->
+        <div class="stage-hud-bar">
+          <div class="hud-left">
+            <span class="hud-phase-badge" id="hudPhaseBadge">01 // SHOWROOM</span>
+            <span class="hud-frame-counter" id="hudFrameCounter">FRAME 001 / 240</span>
+          </div>
+
+          <div class="hud-phases" role="group" aria-label="Jump to animation phase">
+            <button type="button" class="phase-btn active" data-target-frame="1">SHOWROOM</button>
+            <button type="button" class="phase-btn" data-target-frame="95">DISASSEMBLY</button>
+            <button type="button" class="phase-btn" data-target-frame="225">3D EXPLODED UI</button>
+          </div>
+
+          <div class="hud-right">
+            <button type="button" class="isolate-toggle-btn" id="isolatePartsBtn" aria-pressed="false">
+              <span class="toggle-indicator"></span>
+              <span>ISOLATE SPARE PARTS</span>
+            </button>
+            <div class="scroll-hint" id="scrollHint">
+              <span>SCROLL</span>
+              <span class="scroll-arrow">↓</span>
+            </div>
+          </div>
+
+          <div class="hud-progress-track">
+            <div class="hud-progress-fill" id="hudProgressFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: PRODUCTS LINEUP (ALL 4 TRIMS FROM Products/)
+         ========================================================= -->
+    <section class="section products-section" id="products">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker">01 // NEXA MODEL LINEUP</span>
+            <h2 class="section-title">BALENO <span>TRIM COLLECTION</span></h2>
+            <p class="section-subtitle">
+              Every Baleno grade engineered on the lightweight HEARTECT platform — explore all four trims from our product showroom and configure yours below.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter Baleno trims">
+            <button type="button" class="filter-chip active" data-filter="all">ALL TRIMS (4)</button>
+            <button type="button" class="filter-chip" data-filter="manual">5-SPEED MT</button>
+            <button type="button" class="filter-chip" data-filter="ags">AGS AUTO</button>
+            <button type="button" class="filter-chip" data-filter="safety6">6 AIRBAGS</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- Card 1: Baleno Sigma (Base Trim) -->
+          <article class="product-card" data-trim="sigma" data-tags="all manual">
+            <div class="product-card-top">
+              <span class="trim-tier">GRADE 01 // BASE TRIM</span>
+              <label class="compare-toggle">
+                <input type="checkbox" class="compare-checkbox" value="sigma" />
+                <span>COMPARE</span>
+              </label>
+            </div>
+
+            <div class="product-stage">
+              <div class="stage-grid-floor"></div>
+              <div class="stage-spotlight"></div>
+              <img src="Products/Baleno%20Sigma%20(Base%20Trim).png" alt="Baleno Sigma (Base Trim) in Nexa Blue" loading="lazy" />
+              <span class="color-chip-tag">NEXA BLUE</span>
+            </div>
+
+            <div class="product-body">
+              <div class="product-title-row">
+                <h3>Baleno Sigma</h3>
+                <span class="price-tag">₹6.66 Lakh*</span>
+              </div>
+              <p class="product-tagline">Essential 1.2L DualJet performance with projector headlamps, automatic climate control &amp; dual airbags.</p>
+
+              <div class="product-telemetry-grid">
+                <div class="tele-cell">
+                  <span class="tele-k">ENGINE</span>
+                  <span class="tele-v">1.2L DualJet</span>
+                </div>
+                <div class="tele-cell">
+                  <span class="tele-k">TRANSMISSION</span>
+                  <span class="tele-v">5-Speed MT</span>
+                </div>
+                <div class="tele-cell">
+                  <span class="tele-k">WHEELS</span>
+                  <span class="tele-v">15" Steel + Cover</span>
+                </div>
+                <div class="tele-cell">
+                  <span class="tele-k">MILEAGE</span>
+                  <span class="tele-v">22.35 km/l</span>
+                </div>
+              </div>
+
+              <div class="product-actions">
+                <button type="button" class="btn-outline-cyan inspect-trim-btn" data-trim="sigma">SPEC SHEET</button>
+                <button type="button" class="btn-solid-blue configure-trim-btn" data-trim="sigma">BUILD &amp; PRICE</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Baleno Delta -->
+          <article class="product-card" data-trim="delta" data-tags="all manual ags">
+            <div class="product-card-top">
+              <span class="trim-tier">GRADE 02 // VALUE TECH</span>
+              <label class="compare-toggle">
+                <input type="checkbox" class="compare-checkbox" value="delta" />
+                <span>COMPARE</span>
+              </label>
+            </div>
+
+            <div class="product-stage">
+              <div class="stage-grid-floor"></div>
+              <div class="stage-spotlight"></div>
+              <img src="Products/Baleno%20Delta.png" alt="Baleno Delta in Opulent Red" loading="lazy" />
+              <span class="color-chip-tag">OPULENT RED</span>
+            </div>
+
+            <div class="product-body">
+              <div class="product-title-row">
+                <h3>Baleno Delta</h3>
+                <span class="price-tag">₹7.50 Lakh*</span>
+              </div>
+              <p class="product-tagline">Adds 7" SmartPlay Studio touchscreen, AGS automatic option, electrically foldable ORVMs &amp; S-CNG availability.</p>
+
+              <div class="product-telemetry-grid">
+                <div class="tele-cell">
+                  <span class="tele-k">ENGINE</span>
+                  <span class="tele-v">1.2L DualJet / CNG</span>
+                </div>
+                <div class="tele-cell">
+                  <span class="tele-k">TRANSMISSION</span>
+                  <span class="tele-v">5MT / 5AGS</span>
+                </div>
+                <div class="tele-cell">
+                  <span class="tele-k">INFOTAINMENT</span>
+                  <span class="tele-v">7" SmartPlay</span>
+                </div>
+                <div class="tele-cell">
+                  <span class="tele-k">MILEAGE</span>
+                  <span class="tele-v">22.94 km/l</span>
+                </div>
+              </div>
+
+              <div class="product-actions">
+                <button type="button" class="btn-outline-cyan inspect-trim-btn" data-trim="delta">SPEC SHEET</button>
+                <button type="button" class="btn-solid-blue configure-trim-btn" data-trim="delta">BUILD &amp; PRICE</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Baleno Zeta (Featured Hero Trim) -->
+          <article class="product-card featured-card" data-trim="zeta" data-tags="all manual ags safety6">
+            <div class="product-card-top">
+              <span class="trim-tier highlight">GRADE 03 // ZETA EDITION</span>
+              <label class="compare-toggle">
+                <input type="checkbox" class="compare-checkbox" value="zeta" />
+                <span>COMPARE</span>
+              </label>
+            </div>
+
+            <div class="product-stage">
+              <div class="stage-grid-floor"></div>
+              <div class="stage-spotlight"></div>
+              <img src="Products/Baleno%20Zeta.png" alt="Baleno Zeta in Nexa Blue" loading="lazy" />
+              <span class="color-chip-tag">SIGNATURE BLUE</span>
+            </div>
+
+            <div class="product-body">
+              <div class="product-title-row">
+                <h3>Baleno Zeta</h3>
+                <span class="price-tag">₹8.43 Lakh*</span>
+              </div>
+              <p class="product-tagline">The sweet-spot icon featured in the 3D exploded view: 6 airbags, 16" precision-cut alloys, LED projectors &amp; Suzuki Connect.</p>
+
+              <div class="product-telemetry-grid">
+                <div class="tele-cell">
+                  <span class="tele-k">SAFETY</span>
+                  <span class="tele-v">6 Airbags + ESP</span>
+                </div>
+                <div class="tele-cell">
+                  <span class="tele-k">WHEELS</span>
+                  <span class="tele-v">16" Painted Alloy</span>
+                </div>
+                <div class="tele-cell">
+                  <span class="tele-k">INFOTAINMENT</span>
+                  <span class="tele-v">7" SmartPlay Pro</span>
+                </div>
+                <div class="tele-cell">
+                  <span class="tele-k">LIGHTING</span>
+                  <span class="tele-v">LED Projector + DRL</span>
+                </div>
+              </div>
+
+              <div class="product-actions">
+                <button type="button" class="btn-outline-cyan inspect-trim-btn" data-trim="zeta">SPEC SHEET</button>
+                <button type="button" class="btn-solid-blue configure-trim-btn" data-trim="zeta">BUILD &amp; PRICE</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Baleno Alpha -->
+          <article class="product-card" data-trim="alpha" data-tags="all manual ags safety6">
+            <div class="product-card-top">
+              <span class="trim-tier">GRADE 04 // FLAGSHIP</span>
+              <label class="compare-toggle">
+                <input type="checkbox" class="compare-checkbox" value="alpha" />
+                <span>COMPARE</span>
+              </label>
+            </div>
+
+            <div class="product-stage">
+              <div class="stage-grid-floor"></div>
+              <div class="stage-spotlight"></div>
+              <img src="Products/Baleno%20Alpha.png" alt="Baleno Alpha Flagship in Opulent Red" loading="lazy" />
+              <span class="color-chip-tag">OPULENT RED</span>
+            </div>
+
+            <div class="product-body">
+              <div class="product-title-row">
+                <h3>Baleno Alpha</h3>
+                <span class="price-tag">₹9.38 Lakh*</span>
+              </div>
+              <p class="product-tagline">Top-spec flagship equipped with Head-Up Display, 360° View Camera, 9" SmartPlay Pro+ &amp; machined 16" dual-tone alloys.</p>
+
+              <div class="product-telemetry-grid">
+                <div class="tele-cell">
+                  <span class="tele-k">COCKPIT</span>
+                  <span class="tele-v">HUD + 360° Cam</span>
+                </div>
+                <div class="tele-cell">
+                  <span class="tele-k">WHEELS</span>
+                  <span class="tele-v">16" Precision-Cut</span>
+                </div>
+                <div class="tele-cell">
+                  <span class="tele-k">INFOTAINMENT</span>
+                  <span class="tele-v">9" SmartPlay Pro+</span>
+                </div>
+                <div class="tele-cell">
+                  <span class="tele-k">AUDIO</span>
+                  <span class="tele-v">Arkamys Surround</span>
+                </div>
+              </div>
+
+              <div class="product-actions">
+                <button type="button" class="btn-outline-cyan inspect-trim-btn" data-trim="alpha">SPEC SHEET</button>
+                <button type="button" class="btn-solid-blue configure-trim-btn" data-trim="alpha">BUILD &amp; PRICE</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Dynamic Trim Comparison Bar (appears when 2+ trims are checked) -->
+        <div class="compare-panel" id="comparePanel" hidden>
+          <div class="compare-panel-head">
+            <div>
+              <span class="drawer-code">SIDE-BY-SIDE TELEMETRY</span>
+              <h3>TRIM COMPARISON</h3>
+            </div>
+            <button type="button" class="btn-ghost-sm" id="clearCompareBtn">CLEAR ALL</button>
+          </div>
+          <div class="compare-table-wrap" id="compareTableWrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: COMPONENT SPECIFICATIONS & 3D SUBSYSTEMS
+         ========================================================= -->
+    <section class="section specs-section" id="specifications">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker">02 // SUBSYSTEM ARCHITECTURE</span>
+            <h2 class="section-title">EXPLODED <span>COMPONENT SPECS</span></h2>
+            <p class="section-subtitle">
+              Select any core engineering module below to inspect live technical telemetry or isolate it directly inside the 3D Viewer.
+            </p>
+          </div>
+          <button type="button" class="btn-outline-cyan" id="jumpTo3dFromSpecs">OPEN IN 3D VIEWER ↑</button>
+        </div>
+
+        <div class="specs-layout">
+          <!-- Left Interactive Component Selector Cards (mirrors 3D UI left rail) -->
+          <div class="component-card-list" id="componentCardList">
+            <button type="button" class="comp-card active" data-part="engine">
+              <div class="comp-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M4 10h2l2-3h7l2 3h3v6h-2l-2 2H8l-2-2H4v-6z"/><path d="M9 7V4h6v3M12 11v4"/>
+                </svg>
+              </div>
+              <div class="comp-info">
+                <h4>ENGINE &amp; DRIVETRAIN</h4>
+                <span>1.2L DualJet / K-Series</span>
+              </div>
+              <span class="comp-arrow">→</span>
+            </button>
+
+            <button type="button" class="comp-card" data-part="wheels">
+              <div class="comp-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>
+                </svg>
+              </div>
+              <div class="comp-info">
+                <h4>ALLOY WHEELS &amp; BRAKES</h4>
+                <span>16" Precision-Cut Dual-Tone</span>
+              </div>
+              <span class="comp-arrow">→</span>
+            </button>
+
+            <button type="button" class="comp-card" data-part="chassis">
+              <div class="comp-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M3 14l2-5h11l4 5v4h-2a2 2 0 1 1-4 0H9a2 2 0 1 1-4 0H3v-4z"/>
+                </svg>
+              </div>
+              <div class="comp-info">
+                <h4>CHASSIS &amp; BODY PANELS</h4>
+                <span>Reinforced HEARTECT Platform</span>
+              </div>
+              <span class="comp-arrow">→</span>
+            </button>
+
+            <button type="button" class="comp-card" data-part="grille">
+              <div class="comp-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M3 8h18l-2 8H5L3 8z"/><path d="M7 12h10M9 8l1 8M15 8l-1 8"/>
+                </svg>
+              </div>
+              <div class="comp-info">
+                <h4>AERODYNAMIC FRONT GRILLE</h4>
+                <span>NEXWave Chrome-Accented</span>
+              </div>
+              <span class="comp-arrow">→</span>
+            </button>
+
+            <button type="button" class="comp-card" data-part="infotainment">
+              <div class="comp-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 9h8M8 13h5M16 13h.01"/>
+                </svg>
+              </div>
+              <div class="comp-info">
+                <h4>SMARTPLAY INFOTAINMENT</h4>
+                <span>9" HD Pro+ &amp; Head-Up Display</span>
+              </div>
+              <span class="comp-arrow">→</span>
+            </button>
+          </div>
+
+          <!-- Right Active Telemetry Detail Card -->
+          <div class="spec-telemetry-panel" id="specTelemetryPanel">
+            <div class="spec-panel-head">
+              <div>
+                <span class="drawer-code" id="specCode">SUBSYSTEM 01 // POWERTRAIN</span>
+                <h3 id="specTitle">1.2L K-SERIES DUALJET ENGINE</h3>
+              </div>
+              <button type="button" class="btn-cyan-sm" id="specIsolateBtn">ISOLATE IN 3D VIEW</button>
+            </div>
+
+            <p class="spec-description" id="specDescription"></p>
+
+            <div class="spec-bars" id="specBars"></div>
+
+            <div class="spec-key-grid" id="specKeyGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: SHOWROOM GALLERY (SHOWROOM + ENGINEERING FRAMES)
+         ========================================================= -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker">03 // VISUAL ARCHIVE</span>
+            <h2 class="section-title">SHOWROOM <span>GALLERY</span></h2>
+            <p class="section-subtitle">
+              From studio reflections to full 3D engineering telemetry — click any angle for high-resolution lightbox inspection.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter gallery items">
+            <button type="button" class="gallery-filter-btn active" data-gfilter="all">ALL VIEWS</button>
+            <button type="button" class="gallery-filter-btn" data-gfilter="showroom">SHOWROOM</button>
+            <button type="button" class="gallery-filter-btn" data-gfilter="exploded">EXPLODED 3D</button>
+            <button type="button" class="gallery-filter-btn" data-gfilter="trims">STUDIO TRIMS</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <figure class="gallery-item wide" data-gcat="showroom" data-title="NEXA Studio Front 3/4 — Nexa Blue" data-caption="Frame 001: Studio lighting highlighting sculpted shoulder creases and NEXWave grille.">
+            <img src="Blue_car_exploding_parts_view_57dee634-ezgif-split/ezgif-frame-001.jpg" alt="Baleno in modern gray NEXA showroom" loading="lazy" />
+            <figcaption>
+              <span class="g-tag">SHOWROOM // FRAME 001</span>
+              <strong>Studio Front 3/4 Profile</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-gcat="showroom" data-title="Studio Transition Sweep" data-caption="Frame 060: Shifting into dark engineering ambiance with precision alloy highlights.">
+            <img src="Blue_car_exploding_parts_view_57dee634-ezgif-split/ezgif-frame-060.jpg" alt="Baleno dark studio lighting" loading="lazy" />
+            <figcaption>
+              <span class="g-tag">SHOWROOM // FRAME 060</span>
+              <strong>Dark Studio Lighting</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-gcat="exploded" data-title="Holographic Grid Scan" data-caption="Frame 080: Digital twin calibration grid encircling the Baleno body shell.">
+            <img src="Blue_car_exploding_parts_view_57dee634-ezgif-split/ezgif-frame-080.jpg" alt="Baleno holographic scan grid" loading="lazy" />
+            <figcaption>
+              <span class="g-tag">TELEMETRY // FRAME 080</span>
+              <strong>Holographic Calibration</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-gcat="exploded" data-title="Mechanical Disassembly Stage" data-caption="Frame 120: Hood, doors, front bumper, and 16-inch alloys suspended in exploded alignment.">
+            <img src="Blue_car_exploding_parts_view_57dee634-ezgif-split/ezgif-frame-120.jpg" alt="Baleno exploded mechanical parts" loading="lazy" />
+            <figcaption>
+              <span class="g-tag">EXPLODED // FRAME 120</span>
+              <strong>Sub-Assembly Separation</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item wide" data-gcat="exploded" data-title="Full 3D Component HUD Interface" data-caption="Frame 240: Complete 360-degree exploded schematic with live callouts and spare-part isolation.">
+            <img src="Blue_car_exploding_parts_view_57dee634-ezgif-split/ezgif-frame-240.jpg" alt="Baleno full 3D component UI" loading="lazy" />
+            <figcaption>
+              <span class="g-tag">3D VIEWER // FRAME 240</span>
+              <strong>Complete 3D Component UI</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-gcat="trims" data-title="Baleno Zeta Signature Edition" data-caption="Connected safety &amp; style: 6 airbags, 16-inch alloys, and chrome beltline.">
+            <img src="Products/Baleno%20Zeta.png" alt="Baleno Zeta side profile" loading="lazy" />
+            <figcaption>
+              <span class="g-tag">TRIM // ZETA</span>
+              <strong>Zeta Connected Edition</strong>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: BUILD & PRICE / INQUIRY CONFIGURATOR
+         ========================================================= -->
+    <section class="section build-section" id="build-price">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker">04 // BESPOKE CONFIGURATOR</span>
+            <h2 class="section-title">BUILD &amp; <span>PRICE</span></h2>
+            <p class="section-subtitle">
+              Customize your Baleno trim, exterior shade, transmission, and accessory packages with real-time pricing, EMI estimation, and instant NEXA booking inquiry.
+            </p>
+          </div>
+        </div>
+
+        <div class="build-grid">
+          <!-- Left: Live Visual Summary & Price Breakdown -->
+          <div class="build-preview-card">
+            <div class="build-preview-header">
+              <span class="drawer-code" id="buildBadge">CONFIGURING // ZETA</span>
+              <span class="build-availability">DELIVERY EST: 2–3 WEEKS</span>
+            </div>
+
+            <div class="build-car-stage">
+              <div class="stage-grid-floor"></div>
+              <div class="build-color-glow" id="buildColorGlow"></div>
+              <img id="buildPreviewImg" src="Products/Baleno%20Zeta.png" alt="Configured Baleno Preview" />
+            </div>
+
+            <div class="build-summary-box">
+              <div class="summary-headline">
+                <div>
+                  <h3 id="summaryTrimName">Baleno Zeta</h3>
+                  <p id="summarySubline">Nexa Blue • 5-Speed Manual</p>
+                </div>
+                <div class="summary-price-block">
+                  <span class="price-caption">EST. ON-ROAD PRICE</span>
+                  <strong class="total-price" id="summaryOnRoad">₹9,52,590</strong>
+                </div>
+              </div>
+
+              <div class="price-breakdown">
+                <div class="pb-row"><span>Ex-Showroom Price</span><span id="pbExShowroom">₹8,43,000</span></div>
+                <div class="pb-row"><span>Transmission / Fuel Delta</span><span id="pbTrans">Included</span></div>
+                <div class="pb-row"><span>Accessory Packs</span><span id="pbAccessories">₹0</span></div>
+                <div class="pb-row"><span>RTO &amp; Insurance (Est. 13%)</span><span id="pbTax">₹1,09,590</span></div>
+              </div>
+
+              <!-- Interactive EMI Estimator -->
+              <div class="emi-box">
+                <div class="emi-header">
+                  <span>ESTIMATED EMI (@ 8.9% P.A.)</span>
+                  <strong id="emiMonthly">₹16,840 / mo</strong>
+                </div>
+                <div class="emi-sliders">
+                  <label>
+                    <span>Down Payment: <strong id="downPaymentVal">₹1,80,000</strong></span>
+                    <input type="range" id="downPaymentSlider" min="100000" max="500000" step="10000" value="180000" />
+                  </label>
+                  <label>
+                    <span>Tenure: <strong id="tenureVal">60 Months</strong></span>
+                    <input type="range" id="tenureSlider" min="12" max="84" step="12" value="60" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Options & Inquiry Form -->
+          <div class="build-controls-col">
+            <!-- Step 1: Trim -->
+            <div class="config-block">
+              <label class="config-label">1. SELECT GRADE</label>
+              <div class="trim-selector-grid" id="trimSelectorGrid">
+                <button type="button" class="cfg-pill" data-trim="sigma">
+                  <strong>Sigma</strong><span>₹6.66L</span>
+                </button>
+                <button type="button" class="cfg-pill" data-trim="delta">
+                  <strong>Delta</strong><span>₹7.50L</span>
+                </button>
+                <button type="button" class="cfg-pill active" data-trim="zeta">
+                  <strong>Zeta</strong><span>₹8.43L</span>
+                </button>
+                <button type="button" class="cfg-pill" data-trim="alpha">
+                  <strong>Alpha</strong><span>₹9.38L</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Color Swatches -->
+            <div class="config-block">
+              <label class="config-label">2. EXTERIOR FINISH — <span id="selectedColorName">NEXA BLUE</span></label>
+              <div class="color-swatches" id="colorSwatches">
+                <button type="button" class="swatch active" data-color="Nexa Blue" data-hex="#1C548E" style="--swatch:#1C548E" title="Nexa Blue"></button>
+                <button type="button" class="swatch" data-color="Opulent Red" data-hex="#9E1B24" style="--swatch:#9E1B24" title="Opulent Red"></button>
+                <button type="button" class="swatch" data-color="Grandeur Grey" data-hex="#4A545E" style="--swatch:#4A545E" title="Grandeur Grey"></button>
+                <button type="button" class="swatch" data-color="Splendid Silver" data-hex="#A7B1BA" style="--swatch:#A7B1BA" title="Splendid Silver"></button>
+                <button type="button" class="swatch" data-color="Arctic White" data-hex="#E8EEF2" style="--swatch:#E8EEF2" title="Arctic White"></button>
+                <button type="button" class="swatch" data-color="Luxe Beige" data-hex="#B5A48B" style="--swatch:#B5A48B" title="Luxe Beige"></button>
+              </div>
+            </div>
+
+            <!-- Step 3: Transmission -->
+            <div class="config-block">
+              <label class="config-label">3. TRANSMISSION &amp; FUEL</label>
+              <div class="trans-selector" id="transSelector">
+                <button type="button" class="trans-btn active" data-trans="mt" data-delta="0">5-Speed Manual</button>
+                <button type="button" class="trans-btn" data-trans="ags" data-delta="55000">5-Speed AGS (+₹55k)</button>
+                <button type="button" class="trans-btn" data-trans="cng" data-delta="90000">S-CNG (+₹90k)</button>
+              </div>
+              <p class="config-note" id="transNote">All-new smooth 5MT gearbox paired with Idle Start-Stop technology.</p>
+            </div>
+
+            <!-- Step 4: Accessory Packages -->
+            <div class="config-block">
+              <label class="config-label">4. NEXA GENUINE ACCESSORIES</label>
+              <div class="acc-list" id="accList">
+                <label class="acc-item">
+                  <input type="checkbox" class="acc-checkbox" value="aero" data-price="18500" data-label="NEXA Aero Styling Kit" />
+                  <span class="acc-name">NEXA Aero Body &amp; Spoiler Styling Kit</span>
+                  <span class="acc-price">+₹18,500</span>
+                </label>
+                <label class="acc-item">
+                  <input type="checkbox" class="acc-checkbox" value="cabin" data-price="12400" data-label="Illuminated Sill &amp; 3D Cabin Pack" />
+                  <span class="acc-name">Illuminated Scuff Plates &amp; 3D Cabin Mats</span>
+                  <span class="acc-price">+₹12,400</span>
+                </label>
+                <label class="acc-item">
+                  <input type="checkbox" class="acc-checkbox" value="shield" data-price="24900" data-label="Ceramic Shield + 5Yr Extended Warranty" />
+                  <span class="acc-name">Ceramic Paint Shield + 5-Year Extended Warranty</span>
+                  <span class="acc-price">+₹24,900</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 5: Working Inquiry / Test Drive Form -->
+            <form class="inquiry-form" id="inquiryForm" novalidate>
+              <div class="config-label">5. RESERVE TEST DRIVE / REQUEST QUOTE</div>
+              <div class="form-row">
+                <input type="text" id="custName" name="custName" placeholder="Full Name *" required />
+                <input type="tel" id="custPhone" name="custPhone" placeholder="Mobile Number *" required />
+              </div>
+              <div class="form-row">
+                <input type="email" id="custEmail" name="custEmail" placeholder="Email Address *" required />
+                <select id="custCity" name="custCity" required>
+                  <option value="">Select Showroom City *</option>
+                  <option value="Kochi — NEXA Marine Drive">Kochi — NEXA Marine Drive</option>
+                  <option value="Bengaluru — NEXA Indiranagar">Bengaluru — NEXA Indiranagar</option>
+                  <option value="Mumbai — NEXA Worli">Mumbai — NEXA Worli</option>
+                  <option value="New Delhi — NEXA Connaught Place">New Delhi — NEXA Connaught Place</option>
+                  <option value="Chennai — NEXA Anna Salai">Chennai — NEXA Anna Salai</option>
+                </select>
+              </div>
+              <div class="form-footer">
+                <label class="testdrive-check">
+                  <input type="checkbox" id="bookTestDrive" checked />
+                  <span>Schedule priority doorstep test drive</span>
+                </label>
+                <button type="submit" class="btn-solid-blue submit-quote-btn">CONFIRM CONFIGURATION &amp; QUOTE</button>
+              </div>
+              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-title">BALENO // NEXA</span>
+        <p>Interactive 240-Frame 3D Engineering Showcase &amp; Trim Configurator.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#explore">EXPLORE</a>
+        <a href="#products">MODELS</a>
+        <a href="#specifications">SPECIFICATIONS</a>
+        <a href="#viewer-3d">3D VIEWER</a>
+        <a href="#build-price">BUILD &amp; PRICE</a>
+      </div>
+      <p class="footer-note">*Indicative ex-showroom &amp; on-road estimates for interactive demonstration.</p>
+    </div>
+  </footer>
+
+  <!-- Trim Quick-Spec Modal -->
+  <div class="modal-backdrop" id="trimModal" hidden aria-modal="true" role="dialog" aria-labelledby="modalTrimTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close Modal">✕</button>
+      <div class="modal-grid">
+        <div class="modal-img-stage">
+          <img id="modalTrimImg" src="" alt="" />
+        </div>
+        <div class="modal-details">
+          <span class="drawer-code" id="modalTrimCode"></span>
+          <h3 id="modalTrimTitle"></h3>
+          <p class="modal-price" id="modalTrimPrice"></p>
+          <p class="modal-desc" id="modalTrimDesc"></p>
+          <ul class="modal-feature-list" id="modalFeatureList"></ul>
+          <div class="modal-actions">
+            <button type="button" class="btn-solid-blue" id="modalBuildBtn">CONFIGURE THIS TRIM</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" hidden aria-modal="true" role="dialog" aria-label="Gallery Lightbox">
+    <div class="lightbox-card">
+      <button type="button" class="modal-close" id="lightboxCloseBtn" aria-label="Close Lightbox">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption">
+        <h4 id="lightboxTitle"></h4>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
